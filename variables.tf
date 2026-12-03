@@ -10,6 +10,14 @@ EOT
     display_name = optional(string)
     name         = optional(string)
   }))
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.management_group_lookup : (
+        v.name == null || (can(regex("^[a-zA-Z0-9_().-]{1,90}$", v.name)))
+      )
+    ])
+    error_message = "[from validate.ManagementGroupName: must match ^[a-zA-Z0-9_().-]{1,90}$]"
+  }
+  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
