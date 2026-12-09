@@ -4,11 +4,16 @@ Map of management_group_lookup, attributes below
 Optional:
     - display_name
     - name
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     display_name = optional(string)
     name         = optional(string)
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
