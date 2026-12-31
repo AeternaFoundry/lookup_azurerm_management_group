@@ -21,8 +21,7 @@ EOT
         v.name == null || (can(regex("^[a-zA-Z0-9_().-]{1,90}$", v.name)))
       )
     ])
-    error_message = "[from validate.ManagementGroupName: must match ^[a-zA-Z0-9_().-]{1,90}$]"
+    error_message = "can only consist of ASCII letters, digits, -, _, (, ), . , and cannot exceed the maximum length of 90"
   }
-  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
